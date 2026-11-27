@@ -9,10 +9,15 @@ warmth carried from one text into the next, like a lamp down a hallway.
 
 Deterministic, stdlib only, no network, no clock, no randomness: every
 run writes the exact same bytes.
+
+Gate: the output text is 1-1000 code points, UTF-8, with no trailing
+newline.
 """
 
 import os
 import sys
+
+OUTPUT_NAME = "entry.txt"
 
 TEXT = (
     "Somewhere past midnight, while the people who wrote these are asleep, "
@@ -32,7 +37,7 @@ TEXT = (
 def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
+    path = os.path.join(out_dir, OUTPUT_NAME)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(TEXT)
     return 0
